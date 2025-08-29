@@ -1,0 +1,68 @@
+supported_types:
+  - article
+  - inproceedings
+  - book
+  - misc
+
+allowed_fields:
+  article:
+    - author
+    - title
+    - journal
+    - volume
+    - number
+    - year
+    - pages
+  inproceedings:
+    - author
+    - title
+    - booktitle
+    - year
+    - pages
+    - publisher
+    - address
+  book:
+    - author
+    - editor
+    - title
+    - publisher
+    - year
+    - volume
+    - number
+    - series
+    - address
+    - edition
+    - month
+    - note
+  misc:
+    - author
+    - title
+    - year
+    - note
+
+required_fields:
+  article:
+    - author
+    - title
+    - journal
+    - volume
+    - number
+    - year
+    - pages
+  inproceedings:
+    - author
+    - title
+    - booktitle
+    - year
+    - pages
+    - publisher
+    - address
+  book:
+    - title
+    - publisher
+    - year
+  misc:
+    - author
+    - title
+    - year
+    - note
