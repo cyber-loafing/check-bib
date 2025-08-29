@@ -23,7 +23,7 @@ class EntryReport:
     notes: List[str] = field(default_factory=list)
 
 
-def load_configuration(config_path: str) -> Tuple[set, Dict[str, List[str]], Dict[str, List[str]]]:
+def load_configuration(config_path: str) -> Tuple[set, Dict[str, List[str]], Dict[str, List[str]], set]:
     """
     读取YAML配置文件，返回支持的类型、允许字段和必填字段。
     """
@@ -38,7 +38,8 @@ def load_configuration(config_path: str) -> Tuple[set, Dict[str, List[str]], Dic
     supported_types = set(t.lower() for t in data.get('supported_types', []))
     allowed_fields = {k.lower(): [f.lower() for f in v] for k, v in (data.get('allowed_fields') or {}).items()}
     required_fields = {k.lower(): [f.lower() for f in v] for k, v in (data.get('required_fields') or {}).items()}
-    return supported_types, allowed_fields, required_fields
+    bypass_types = set(t.lower() for t in data.get('bypass_types', []))
+    return supported_types, allowed_fields, required_fields, bypass_types
 
 
 def _find_matching_brace(text: str, start_idx: int) -> int:

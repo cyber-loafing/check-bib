@@ -15,14 +15,14 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     # 加载配置
-    supported_types, allowed_fields, required_fields = load_configuration(args.config)
+    supported_types, allowed_fields, required_fields,bypass_types = load_configuration(args.config)
 
     # 读取 BibTeX 文件
     try:
         with open(args.bibfile, "r", encoding="utf-8") as f:
             text = f.read()
     except FileNotFoundError:
-        print(f"错误：未找到 BibTeX 文件: {args.bibfile}", file=sys.stderr)
+        print(f"Not find .bib: {args.bibfile}", file=sys.stderr)
         sys.exit(1)
 
     entries = parse_bibtex(text)
@@ -34,7 +34,10 @@ def main(argv=None):
         if e.type_.lower() in supported_types:
             supported_reports.append(validate_entry(e, supported_types, allowed_fields, required_fields))
         else:
-            unknown_entries.append(e)
+            if e.type_.lower() in bypass_types:
+                pass
+            else:
+                unknown_entries.append(e)
 
     # 控制台输出
     total = len(entries)

@@ -1,10 +1,10 @@
 # BibTeX Validation Report
 
-- Total entries: **7**
+- Total entries: **8**
 - Checked (supported types): **7**
 - Passed: **6**
 - Failed: **1**
-- Unsupported types: **0**
+- Unsupported types: **1**
 
 ## Details for Supported Types
 
@@ -24,3 +24,9 @@
 
 ### `alpaca`  —  **misc**  —  ✅ OK
 - Note: Unexpected fields: publisher
+
+## Entries with Unsupported Types
+
+| Entry Key | Type |
+|-----------|------|
+| `1234` | `unknown` |

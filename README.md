@@ -79,9 +79,12 @@ required_fields:
     - title
     - year
     - note
+bypass_types:
+  - String
 ```
 与TVCG论文的参考文献格式要求一致，
 其中allowed 是“可以有”，required 是“必须有”。通常 required_fields 是 allowed_fields 的子集。
+bypass_types 用于跳过某些类型的校验，比如 String 类型。
 
 ## 使用说明
 1. 准备待校验的 .bib 文件（如 data/template.bib）。
@@ -92,6 +95,16 @@ required_fields:
     ```
    - -o <输出路径>：生成 Markdown 报告到指定文件
    - -c <配置文件路径>：指定 YAML 配置文件（默认 config.yaml）
+
+## 输出解析
+当前report输出结果为
+
+<img src="./assets/img1.png" width="50%" height="50%">
+
+- 其中第一个条目中缺失pages，并且error字段超出required范围。
+
+- `unknown`为不在supported_types中的类型，因此被归类为Unsupported Types。
+- `string` 字段为 bypass_types 中的类型，因此被跳过校验。
 
 ## TODO
 1. 对于报告中失败的信息只能爬取缺失的字段,提供更新建议
