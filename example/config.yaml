@@ -1,0 +1,19 @@
+supported_types:
+  - article
+  - inproceedings
+  - book
+  - misc
+
+bypass_types:
+  - string
+
+allowed_fields:
+  article: [author, title, journal, year, volume, number, pages, publisher, doi, url]
+  inproceedings: [author, title, booktitle, year, pages, publisher, address, doi, url]
+  book: [author, editor, title, publisher, year, volume, number, series, address, edition, isbn, doi, url]
+
+required_fields:
+  article: [author, title, journal, year, volume,number,year,pages]
+  inproceedings: [author, title, booktitle, year,pages,publisher,address]
+  book: [title, publisher, year]
+  misc: [author, title, year, note]
