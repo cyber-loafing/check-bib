@@ -162,26 +162,7 @@ if not df.empty:
             pass
 
 
-if unknown_entries:
-    st.subheader("Entries with Unsupported Types")
-    unk = pd.DataFrame([{"key": e.key, "type": e.type_} for e in unknown_entries])
 
-    st.caption("Tip: click a row to edit it below.")
-    st.dataframe(
-        unk,
-        use_container_width=True,
-        hide_index=True,
-        on_select="rerun",
-        selection_mode="single-row",
-        key="tbl_unsupported",
-    )
-    sel_rows_unk = st.session_state.get("tbl_unsupported", {}).get("selection", {}).get("rows", [])
-    if sel_rows_unk:
-        sel_idx = sel_rows_unk[0]
-        try:
-            ss.selected_key = str(unk.iloc[sel_idx]["key"])
-        except Exception:
-            pass
 
 # ---------- 4) 修改区 ----------
 st.subheader("4) Edit & Save (works on `output/`)")
@@ -272,6 +253,28 @@ else:
                         st.success(f"Saved to: {ss.output_path}")
                         st.rerun()
         
+
+if unknown_entries:
+    st.subheader("Entries with Unsupported Types")
+    unk = pd.DataFrame([{"key": e.key, "type": e.type_} for e in unknown_entries])
+
+    st.caption("Tip: click a row to edit it below.")
+    st.dataframe(
+        unk,
+        use_container_width=True,
+        hide_index=True,
+        on_select="rerun",
+        selection_mode="single-row",
+        key="tbl_unsupported",
+    )
+    sel_rows_unk = st.session_state.get("tbl_unsupported", {}).get("selection", {}).get("rows", [])
+    if sel_rows_unk:
+        sel_idx = sel_rows_unk[0]
+        try:
+            ss.selected_key = str(unk.iloc[sel_idx]["key"])
+        except Exception:
+            pass
+
 
 # ---------- 5) Change History / Diffs（表格 + 详情） ----------
 # ---------- 5) Change History / Diffs（按 key 合并汇总 + 详情） ----------
